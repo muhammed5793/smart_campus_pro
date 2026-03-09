@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+  <!-- ── TOP NAV ─────────────────────────────────────────────────── -->
+  <nav class="topnav">
+    <div class="topnav__brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </div>
+      <span>Face Recognition System</span>
+    </div>
+    <div class="topnav__tabs">
+      <button class="tab-btn tab-btn--active" id="tab-dataset" onclick="switchTab('dataset')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+        </svg>
+        Dataset &amp; Training
+      </button>
+      <button class="tab-btn" id="tab-detection" onclick="switchTab('detection')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        </svg>
+        Face Detection
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── DATASET & TRAINING PAGE ────────────────────────────────── -->
+  <main id="page-dataset" class="page page--active">
+
+    <!-- Student Registration -->
+    <div class="card" id="registration-card">
+      <div class="card__header">
+        <div class="card__icon card__icon--blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="card__title">Student Registration</h2>
+          <p class="card__subtitle">Fill in the student details before capturing photos. All fields marked <span
+              class="required-star">*</span> are required.</p>
+        </div>
+      </div>
+
+      <form id="registration-form" onsubmit="registerStudent(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">ADMISSION NO <span class="required-star">*</span></label>
+            <input type="text" id="reg-adno" name="ad_no" class="form-input" placeholder="e.g. MEAXSC5011" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">FULL NAME <span class="required-star">*</span></label>
+            <input type="text" id="reg-name" name="name" class="form-input" placeholder="e.g. Amal Raj" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">COURSE</label>
+            <input type="text" id="reg-course" name="course" class="form-input"
+              placeholder="e.g. B.Sc. Computer Science" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">SEMESTER</label>
+            <input type="text" id="reg-semester" name="semester" class="form-input" placeholder="e.g. 8th Semester" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">CONTACT NUMBER</label>
+            <input type="text" id="reg-contact" name="contact" class="form-input" placeholder="e.g. +91 9876543210" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL ADDRESS</label>
+            <input type="email" id="reg-email" name="email" class="form-input" placeholder="e.g. student@email.com" />
+          </div>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label class="form-label">SKILLS</label>
+          <div class="skills-input-wrap">
+            <div class="skills-tags" id="skills-tags"></div>
+            <input type="text" id="skill-input" class="form-input skills-input"
+              placeholder="Type a skill and press Enter or click Add..." onkeydown="handleSkillKey(event)" />
+            <button type="button" class="btn-add-skill" onclick="addSkill()">+ Add</button>
+          </div>
+          <input type="hidden" id="reg-skills" name="skills" value="" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="btn-register">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            Register Student
+          </button>
+          <button type="button" class="btn btn--ghost" onclick="clearForm()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            Clear
+          </button>
+        </div>
+        <div id="reg-status" class="status-msg" style="display:none;"></div>
+      </form>
+    </div>
+
+    <!-- Capture Photos -->
+    <div class="card" id="capture-card">
+      <div class="card__header">
+        <div class="card__icon card__icon--purple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="card__title">Capture Photos for Dataset</h2>
+          <p class="card__subtitle">Enter the registered admission number and use your browser camera to capture face
+            photos directly — no extra software needed.</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ADMISSION NUMBER</label>
+        <div class="input-row">
+          <input type="text" id="capture-adno" class="form-input" placeholder="e.g. MEAXSC5011" />
+          <button class="btn btn--teal" id="btn-start-camera" onclick="startCamera()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Start Camera
+          </button>
+        </div>
+      </div>
+
+      <div class="camera-area" id="capture-preview">
+        <div class="camera-placeholder" id="capture-placeholder">
+          <div class="camera-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </div>
+          <p class="placeholder-text">Camera feed will appear here after starting.</p>
+        </div>
+        <video id="capture-video" autoplay playsinline
+          style="display:none;border-radius:8px;width:100%;max-height:340px;object-fit:cover;"></video>
+        <canvas id="capture-canvas" style="display:none;"></canvas>
+      </div>
+
+      <div id="capture-controls" style="display:none; margin-top:14px; display:none; gap:10px;">
+        <button class="btn btn--primary" onclick="capturePhoto()">📸 Capture Photo</button>
+        <button class="btn btn--ghost" onclick="stopCamera()">⏹ Stop Camera</button>
+        <span id="capture-count" class="capture-count">0 / 200 captured</span>
+      </div>
+      <div id="capture-status" class="status-msg" style="display:none;"></div>
+    </div>
+
+    <!-- Train Model -->
+    <div class="card" id="train-card">
+      <div class="card__header">
+        <div class="card__icon card__icon--pink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="card__title">Train Model</h2>
+          <p class="card__subtitle">Click the button to train the face model using the captured dataset.</p>
+        </div>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-chip">
+          <span class="step-chip__num">1</span>
+          <span class="step-chip__text">Register students above</span>
+        </div>
+        <div class="step-chip">
+          <span class="step-chip__num">2</span>
+          <span class="step-chip__text">Capture photos for all students</span>
+        </div>
+        <div class="step-chip">
+          <span class="step-chip__num">3</span>
+          <span class="step-chip__text">Click Train to build the model</span>
+        </div>
+        <div class="step-chip">
+          <span class="step-chip__num">4</span>
+          <span class="step-chip__text">Go to Face Detection page</span>
+        </div>
+      </div>
+
+      <button class="btn btn--train" id="btn-train" onclick="trainModel()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        Train Model
+      </button>
+      <div id="train-status" class="status-msg" style="display:none;"></div>
+    </div>
+
+    <!-- Student Data Table -->
+    <div class="card" id="students-card">
+      <div class="card__header">
+        <div class="card__icon card__icon--teal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="card__title">Registered Students</h2>
+          <p class="card__subtitle">All students registered in the system.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Adm No</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Semester</th>
+              <th>Contact</th>
+              <th>Email</th>
+              <th>Marks</th>
+              <th>Attendance</th>
+              <th>Department</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            {% for student in students %}
+            <tr id="row-{{ student[0] }}">
+              <td>{{ student[0] }}</td>
+              <td>{{ student[1] }}</td>
+              <td>{{ student[5] if student[5] else '—' }}</td>
+              <td>{{ student[6] if student[6] else '—' }}</td>
+              <td>{{ student[7] if student[7] else '—' }}</td>
+              <td>{{ student[8] if student[8] else '—' }}</td>
+              <td>{{ student[2] if student[2] else '—' }}</td>
+              <td>{{ student[3] if student[3] else '—' }}</td>
+              <td>{{ student[4] if student[4] else '—' }}</td>
+              <td>
+                <button class="btn-delete" onclick="deleteStudent('{{ student[0] }}')">Delete</button>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="10" class="empty-cell">No students registered yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── FACE DETECTION PAGE ─────────────────────────────────────── -->
+  <main id="page-detection" class="page">
+
+    <div class="detection-layout">
+
+      <!-- Left: Detection card -->
+      <div class="card detection-card">
+        <div class="card__header">
+          <div class="card__icon card__icon--orange">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="card__title">Face Detection</h2>
+            <p class="card__subtitle">Start detection to identify faces in real time.</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">CAMERA SOURCE</label>
+          <div class="cam-selector">
+            <button class="cam-btn cam-btn--active" id="cam-builtin" onclick="selectCamera(0, this)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <polyline points="8 21 12 17 16 21" />
+              </svg>
+              Built-in Webcam
+            </button>
+            <button class="cam-btn" id="cam-usb" onclick="selectCamera(1, this)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              DroidCam (USB / Wi-Fi)
+            </button>
+          </div>
+
+          <!-- DroidCam panel — hidden until DroidCam button is selected -->
+          <div id="droidcam-row" style="display:none; margin-top:12px;">
+
+            <!-- USB / Wi-Fi sub-toggle -->
+            <label class="form-label" style="margin-bottom:8px;">CONNECTION TYPE</label>
+            <div class="cam-selector" style="margin-bottom:10px;">
+              <button class="cam-btn cam-btn--active" id="dc-usb-btn" onclick="selectDroidCamMode('usb', this)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v10M8 6l4-4 4 4" />
+                  <rect x="6" y="12" width="12" height="8" rx="2" />
+                </svg>
+                USB (auto)
+              </button>
+              <button class="cam-btn" id="dc-wifi-btn" onclick="selectDroidCamMode('wifi', this)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                  <circle cx="12" cy="20" r="1" />
+                </svg>
+                Wi-Fi
+              </button>
+            </div>
+
+            <!-- USB mode info (default shown) -->
+            <div id="dc-usb-info">
+              <p class="cam-hint" style="margin-top:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                Connects to <strong style="color:var(--accent-teal);">127.0.0.1:4747</strong> — make sure DroidCam PC
+                client is running with your phone connected via USB.
+              </p>
+            </div>
+
+            <!-- Wi-Fi IP entry (hidden by default) -->
+            <div id="dc-wifi-info" style="display:none;">
+              <label class="form-label" style="margin-bottom:6px;">PHONE IP ADDRESS</label>
+              <div class="input-row">
+                <input type="text" id="droidcam-ip" class="form-input" placeholder="e.g. 192.168.1.5" value="" />
+                <span class="cam-port-badge">:4747</span>
+              </div>
+              <p class="cam-hint" style="margin-top:6px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                Enter the IP shown in the DroidCam app on your phone. Both devices must be on the same Wi-Fi.
+              </p>
+            </div>
+
+          </div>
+
+          <p class="cam-hint" id="cam-hint-builtin" style="margin-top:8px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            Uses your laptop's built-in webcam.
+          </p>
+        </div>
+
+        <button class="btn btn--start-detect" id="btn-start-detect" onclick="toggleDetection()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          Start Detection
+        </button>
+
+        <div class="camera-area" id="detection-preview">
+          <div class="camera-placeholder" id="detection-placeholder">
+            <div class="camera-icon-wrap">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </div>
+            <p class="placeholder-text">Camera feed will appear after starting detection.</p>
+          </div>
+          <!-- Built-in webcam: browser video element -->
+          <video id="detect-video" autoplay playsinline
+            style="display:none;border-radius:8px;width:100%;object-fit:cover;"></video>
+          <canvas id="detect-canvas" style="display:none;"></canvas>
+          <!-- DroidCam: MJPEG img tag streamed from server -->
+          <img id="droidcam-img" style="display:none;border-radius:8px;width:100%;object-fit:cover;"
+            alt="DroidCam feed" />
+        </div>
+      </div>
+
+      <!-- Right: Detected student panel -->
+      <div class="card detected-card">
+        <div class="detected-card__header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Detected Student
+        </div>
+        <div id="detected-body" class="detected-waiting">
+          <div class="spinner"></div>
+          <p class="detected-wait-text">Waiting for face detection...</p>
+        </div>
+        <div id="detected-info" class="detected-info" style="display:none;">
+          <div class="detected-avatar" id="det-avatar">?</div>
+          <p class="det-name" id="det-name">—</p>
+          <div class="det-badges">
+            <span class="det-badge" id="det-dept">—</span>
+            <span class="det-badge det-badge--sem" id="det-sem">—</span>
+          </div>
+          <div class="det-rows">
+            <div class="det-row"><span class="det-row__label">Admission No</span><span class="det-row__val"
+                id="det-adno">—</span></div>
+            <div class="det-row"><span class="det-row__label">Course</span><span class="det-row__val"
+                id="det-course">—</span></div>
+            <div class="det-row"><span class="det-row__label">Marks</span><span class="det-row__val"
+                id="det-marks">—</span></div>
+            <div class="det-row"><span class="det-row__label">Attendance</span><span class="det-row__val"
+                id="det-att">—</span></div>
+            <div class="det-row"><span class="det-row__label">Contact</span><span class="det-row__val"
+                id="det-contact">—</span></div>
+            <div class="det-row"><span class="det-row__label">Email</span><span class="det-row__val"
+                id="det-email">—</span></div>
+          </div>
+          <div id="det-confidence" class="det-confidence"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+
+</html>
